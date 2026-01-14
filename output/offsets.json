@@ -1,0 +1,120 @@
+{
+  "library": {
+    "client": 139892210270208,
+    "engine": 139898659012608,
+    "tier0": 139898690469888,
+    "input": 139898562011136,
+    "sdl": 139898589806592,
+    "schema": 139898458181632
+  },
+  "interface": {
+    "resource": 139898669132192,
+    "entity": 139891818508304,
+    "cvar": 139898695489184,
+    "input": 139898562529024
+  },
+  "direct": {
+    "local_player": 139892278130744,
+    "button_state": 4792,
+    "view_matrix": 139892278276800,
+    "sdl_window": 139898592737184,
+    "planted_c4": 139892276474183,
+    "global_vars": 139892276151128
+  },
+  "convar": {
+    "ffa": 139892438927184,
+    "sensitivity": 139892442246808
+  },
+  "controller": {
+    "steam_id": 2304,
+    "name": 2168,
+    "pawn": 2116,
+    "desired_fov": 2316,
+    "owner_entity": 1696,
+    "color": 2504
+  },
+  "pawn": {
+    "health": 1220,
+    "armor": 13884,
+    "team": 1379,
+    "life_state": 1228,
+    "weapon": 19664,
+    "fov_multiplier": 5472,
+    "game_scene_node": 1192,
+    "eye_offset": 3344,
+    "eye_angles": 19680,
+    "velocity": 1396,
+    "flags": 1392,
+    "aim_punch_cache": 5840,
+    "shots_fired": 13852,
+    "view_angles": 5232,
+    "spotted_state": 13808,
+    "crosshair_entity": 19908,
+    "is_scoped": 13832,
+    "flash_alpha": 5588,
+    "flash_duration": 5592,
+    "deathmatch_immunity": 19588,
+    "camera_services": 5104,
+    "item_services": 5056,
+    "weapon_services": 5048,
+    "observer_services": 5072
+  },
+  "game_scene_node": {
+    "dormant": 267,
+    "origin": 208,
+    "model_state": 400
+  },
+  "skeleton": {
+    "skeleton_instance": 128
+  },
+  "smoke": {
+    "did_smoke_effect": 5164,
+    "smoke_color": 5172
+  },
+  "molotov": {
+    "is_incendiary": 5132
+  },
+  "inferno": {
+    "is_burning": 5304,
+    "fire_count": 6136,
+    "fire_positions": 3768
+  },
+  "spotted_state": {
+    "spotted": 8,
+    "mask": 12
+  },
+  "camera_services": {
+    "fov": 656
+  },
+  "item_services": {
+    "has_defuser": 64,
+    "has_helmet": 65
+  },
+  "weapon_services": {
+    "weapons": 64
+  },
+  "observer_services": {
+    "target": 68
+  },
+  "weapon": {
+    "attribute_manager": 4952,
+    "item": 80,
+    "item_definition_index": 4290,
+    "fallback_paint_kit": 10048,
+    "fallback_seed": 10052,
+    "fallback_wear": 10056,
+    "fallback_stat_trak": 10060,
+    "account_id": 4320
+  },
+  "planted_c4": {
+    "is_ticking": 4384,
+    "blow_time": 4432,
+    "being_defused": 4444,
+    "is_defused": 4468,
+    "has_exploded": 4437,
+    "defuse_time_left": 4464
+  },
+  "entity_identity": {
+    "size": 112
+  }
+}

@@ -1,0 +1,17 @@
+[package]
+name = "cs2_offset_dumper"
+version = "0.2.0"
+edition = "2021"
+description = "CS2 offset dumper for Linux - Schema-based (update-proof)"
+
+[dependencies]
+anyhow = "1.0"
+log = "0.4"
+simplelog = "0.12"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = true
