@@ -2,21 +2,21 @@
 // These offsets are read from the game's schema system
 
 pub mod library {
-    pub const CLIENT: u64 = 0x7F3B31800000;
-    pub const ENGINE: u64 = 0x7F3CB1E00000;
-    pub const TIER0: u64 = 0x7F3CB3C00000;
-    pub const INPUT: u64 = 0x7F3CAC17E000;
-    pub const SDL: u64 = 0x7F3CADC00000;
-    pub const SCHEMA: u64 = 0x7F3CA5E79000;
+    pub const CLIENT: u64 = 0x7F3B41800000;
+    pub const ENGINE: u64 = 0x7F3CC2200000;
+    pub const TIER0: u64 = 0x7F3CC4000000;
+    pub const INPUT: u64 = 0x7F3CBC064000;
+    pub const SDL: u64 = 0x7F3CBE000000;
+    pub const SCHEMA: u64 = 0x7F3C62146000;
 }
 
 pub mod direct {
-    pub const LOCAL_PLAYER: u64 = 0x7F3B358B7838;
+    pub const LOCAL_PLAYER: u64 = 0x7F3B458B7838;
     pub const BUTTON_STATE: u64 = 0x12B8;
-    pub const VIEW_MATRIX: u64 = 0x7F3B358DB2C0;
-    pub const SDL_WINDOW: u64 = 0x7F3CADECB7A0;
-    pub const PLANTED_C4: u64 = 0x7F3B35723147;
-    pub const GLOBAL_VARS: u64 = 0x7F3B356D4358;
+    pub const VIEW_MATRIX: u64 = 0x7F3B458DB2C0;
+    pub const SDL_WINDOW: u64 = 0x7F3CBE2CB7A0;
+    pub const PLANTED_C4: u64 = 0x7F3B45723147;
+    pub const GLOBAL_VARS: u64 = 0x7F3B456D4358;
     pub const NETWORK_GAME_CLIENT: u64 = 0x0;
     pub const DELTA_TICK: u64 = 0x178;
 }

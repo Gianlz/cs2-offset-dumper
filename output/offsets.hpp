@@ -5,10 +5,10 @@
 namespace cs2 {
 
 namespace direct {
-    constexpr std::uintptr_t local_player = 0x7F3B358B7838;
+    constexpr std::uintptr_t local_player = 0x7F3B458B7838;
     constexpr std::uintptr_t button_state = 0x12B8;
-    constexpr std::uintptr_t view_matrix = 0x7F3B358DB2C0;
-    constexpr std::uintptr_t global_vars = 0x7F3B356D4358;
+    constexpr std::uintptr_t view_matrix = 0x7F3B458DB2C0;
+    constexpr std::uintptr_t global_vars = 0x7F3B456D4358;
     constexpr std::uintptr_t network_game_client = 0x0;
     constexpr std::uintptr_t delta_tick = 0x178;
 }
