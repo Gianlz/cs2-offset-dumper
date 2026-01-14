@@ -49,6 +49,8 @@ pub struct DirectOffsets {
     pub sdl_window: u64,
     pub planted_c4: u64,
     pub global_vars: u64,
+    pub network_game_client: u64,
+    pub delta_tick: u64,
 }
 
 #[derive(Debug, Default, Clone, Serialize, Deserialize)]
@@ -157,6 +159,7 @@ pub struct WeaponOffsets {
     pub attribute_manager: u64,
     pub item: u64,
     pub item_definition_index: u64,
+    pub item_id_high: u64,
     pub fallback_paint_kit: u64,
     pub fallback_seed: u64,
     pub fallback_wear: u64,

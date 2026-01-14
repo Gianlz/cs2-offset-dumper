@@ -77,6 +77,7 @@ pub fn find_offsets(process: &Process) -> Option<Offsets> {
     info!("Found all interface offsets");
 
     // Direct offsets via pattern scanning
+    // Local Player
     if let Some(local_player) = process.scan(
         "48 83 3D ? ? ? ? 00 0F 95 C0 C3",
         offsets.library.client,
@@ -85,6 +86,17 @@ pub fn find_offsets(process: &Process) -> Option<Offsets> {
         debug!("local_player: {:#X}", offsets.direct.local_player);
     } else {
         warn!("Could not find local_player pattern");
+    }
+
+    // Network Game Client (Engine)
+    if let Some(network_client) = process.scan(
+        "48 89 3D ? ? ? ? 48 8D 15",
+        offsets.library.engine,
+    ) {
+        offsets.direct.network_game_client = process.get_relative_address(network_client, 0x03, 0x07);
+        debug!("network_game_client: {:#X}", offsets.direct.network_game_client);
+    } else {
+        warn!("Could not find network_game_client pattern");
     }
 
     offsets.direct.button_state = process.read::<u32>(
@@ -235,11 +247,26 @@ pub fn find_offsets(process: &Process) -> Option<Offsets> {
     offsets.weapon.attribute_manager = client.get("C_EconEntity", "m_AttributeManager")?;
     offsets.weapon.item = client.get("C_AttributeContainer", "m_Item")?;
     offsets.weapon.item_definition_index = client.get("C_EconItemView", "m_iItemDefinitionIndex")?;
+    offsets.weapon.item_id_high = client.get("C_EconItemView", "m_iItemIDHigh")?; // Added
     offsets.weapon.fallback_paint_kit = client.get("C_EconEntity", "m_nFallbackPaintKit")?;
     offsets.weapon.fallback_seed = client.get("C_EconEntity", "m_nFallbackSeed")?;
     offsets.weapon.fallback_wear = client.get("C_EconEntity", "m_flFallbackWear")?;
     offsets.weapon.fallback_stat_trak = client.get("C_EconEntity", "m_nFallbackStatTrak")?;
     offsets.weapon.account_id = client.get("C_EconItemView", "m_iAccountID")?;
+
+    // Try to find m_nDeltaTick in engine (unlikely via schema for client lib, check engine lib)
+    if let Some(engine_lib) = schema.get_library(ENGINE_LIB) {
+        // Checking CNetworkGameClient if it exists in schema
+        if let Some(tick) = engine_lib.get("CNetworkGameClient", "m_nDeltaTick") {
+            offsets.direct.delta_tick = tick;
+            info!("Found m_nDeltaTick from schema: {:#X}", tick);
+        } else {
+             // Fallback
+             offsets.direct.delta_tick = 0x178; 
+        }
+    } else {
+        offsets.direct.delta_tick = 0x178;
+    }
 
     // Planted C4 offsets
     offsets.planted_c4.is_ticking = client.get("C_PlantedC4", "m_bBombTicking")?;

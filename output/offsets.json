@@ -19,7 +19,9 @@
     "view_matrix": 139892278276800,
     "sdl_window": 139898592737184,
     "planted_c4": 139892276474183,
-    "global_vars": 139892276151128
+    "global_vars": 139892276151128,
+    "network_game_client": 0,
+    "delta_tick": 376
   },
   "convar": {
     "ffa": 139892438927184,
@@ -100,6 +102,7 @@
     "attribute_manager": 4952,
     "item": 80,
     "item_definition_index": 4290,
+    "item_id_high": 4312,
     "fallback_paint_kit": 10048,
     "fallback_seed": 10052,
     "fallback_wear": 10056,

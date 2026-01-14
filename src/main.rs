@@ -105,6 +105,8 @@ fn generate_rust_output(offsets: &offsets::Offsets) -> String {
     out.push_str(&format!("    pub const SDL_WINDOW: u64 = {:#X};\n", offsets.direct.sdl_window));
     out.push_str(&format!("    pub const PLANTED_C4: u64 = {:#X};\n", offsets.direct.planted_c4));
     out.push_str(&format!("    pub const GLOBAL_VARS: u64 = {:#X};\n", offsets.direct.global_vars));
+    out.push_str(&format!("    pub const NETWORK_GAME_CLIENT: u64 = {:#X};\n", offsets.direct.network_game_client));
+    out.push_str(&format!("    pub const DELTA_TICK: u64 = {:#X};\n", offsets.direct.delta_tick));
     out.push_str("}\n\n");
 
     out.push_str("pub mod controller {\n");
@@ -142,6 +144,10 @@ fn generate_rust_output(offsets: &offsets::Offsets) -> String {
     out.push_str(&format!("    pub const WEAPON_SERVICES: u64 = {:#X};\n", offsets.pawn.weapon_services));
     out.push_str(&format!("    pub const OBSERVER_SERVICES: u64 = {:#X};\n", offsets.pawn.observer_services));
     out.push_str("}\n\n");
+    
+    out.push_str("pub mod weapon_services {\n");
+    out.push_str(&format!("    pub const WEAPONS: u64 = {:#X};\n", offsets.weapon_services.weapons));
+    out.push_str("}\n\n");
 
     out.push_str("pub mod game_scene_node {\n");
     out.push_str(&format!("    pub const DORMANT: u64 = {:#X};\n", offsets.game_scene_node.dormant));
@@ -153,6 +159,7 @@ fn generate_rust_output(offsets: &offsets::Offsets) -> String {
     out.push_str(&format!("    pub const ATTRIBUTE_MANAGER: u64 = {:#X};\n", offsets.weapon.attribute_manager));
     out.push_str(&format!("    pub const ITEM: u64 = {:#X};\n", offsets.weapon.item));
     out.push_str(&format!("    pub const ITEM_DEFINITION_INDEX: u64 = {:#X};\n", offsets.weapon.item_definition_index));
+    out.push_str(&format!("    pub const ITEM_ID_HIGH: u64 = {:#X};\n", offsets.weapon.item_id_high));
     out.push_str(&format!("    pub const FALLBACK_PAINT_KIT: u64 = {:#X};\n", offsets.weapon.fallback_paint_kit));
     out.push_str(&format!("    pub const FALLBACK_SEED: u64 = {:#X};\n", offsets.weapon.fallback_seed));
     out.push_str(&format!("    pub const FALLBACK_WEAR: u64 = {:#X};\n", offsets.weapon.fallback_wear));
@@ -189,6 +196,8 @@ fn generate_hpp_output(offsets: &offsets::Offsets) -> String {
     out.push_str(&format!("    constexpr std::uintptr_t button_state = {:#X};\n", offsets.direct.button_state));
     out.push_str(&format!("    constexpr std::uintptr_t view_matrix = {:#X};\n", offsets.direct.view_matrix));
     out.push_str(&format!("    constexpr std::uintptr_t global_vars = {:#X};\n", offsets.direct.global_vars));
+    out.push_str(&format!("    constexpr std::uintptr_t network_game_client = {:#X};\n", offsets.direct.network_game_client));
+    out.push_str(&format!("    constexpr std::uintptr_t delta_tick = {:#X};\n", offsets.direct.delta_tick));
     out.push_str("}\n\n");
 
     out.push_str("namespace controller {\n");
@@ -206,6 +215,10 @@ fn generate_hpp_output(offsets: &offsets::Offsets) -> String {
     out.push_str(&format!("    constexpr std::uintptr_t eye_angles = {:#X};\n", offsets.pawn.eye_angles));
     out.push_str(&format!("    constexpr std::uintptr_t is_scoped = {:#X};\n", offsets.pawn.is_scoped));
     out.push_str("}\n\n");
+    
+    out.push_str("namespace weapon_services {\n");
+    out.push_str(&format!("    constexpr std::uintptr_t weapons = {:#X};\n", offsets.weapon_services.weapons));
+    out.push_str("}\n\n");
 
     out.push_str("namespace game_scene_node {\n");
     out.push_str(&format!("    constexpr std::uintptr_t dormant = {:#X};\n", offsets.game_scene_node.dormant));
@@ -216,6 +229,7 @@ fn generate_hpp_output(offsets: &offsets::Offsets) -> String {
     out.push_str(&format!("    constexpr std::uintptr_t attribute_manager = {:#X};\n", offsets.weapon.attribute_manager));
     out.push_str(&format!("    constexpr std::uintptr_t item = {:#X};\n", offsets.weapon.item));
     out.push_str(&format!("    constexpr std::uintptr_t item_definition_index = {:#X};\n", offsets.weapon.item_definition_index));
+    out.push_str(&format!("    constexpr std::uintptr_t item_id_high = {:#X};\n", offsets.weapon.item_id_high));
     out.push_str(&format!("    constexpr std::uintptr_t fallback_paint_kit = {:#X};\n", offsets.weapon.fallback_paint_kit));
     out.push_str(&format!("    constexpr std::uintptr_t fallback_seed = {:#X};\n", offsets.weapon.fallback_seed));
     out.push_str(&format!("    constexpr std::uintptr_t fallback_wear = {:#X};\n", offsets.weapon.fallback_wear));

@@ -9,6 +9,8 @@ namespace direct {
     constexpr std::uintptr_t button_state = 0x12B8;
     constexpr std::uintptr_t view_matrix = 0x7F3B358DB2C0;
     constexpr std::uintptr_t global_vars = 0x7F3B356D4358;
+    constexpr std::uintptr_t network_game_client = 0x0;
+    constexpr std::uintptr_t delta_tick = 0x178;
 }
 
 namespace controller {
@@ -27,6 +29,10 @@ namespace pawn {
     constexpr std::uintptr_t is_scoped = 0x3608;
 }
 
+namespace weapon_services {
+    constexpr std::uintptr_t weapons = 0x40;
+}
+
 namespace game_scene_node {
     constexpr std::uintptr_t dormant = 0x10B;
     constexpr std::uintptr_t origin = 0xD0;
@@ -36,6 +42,7 @@ namespace weapon {
     constexpr std::uintptr_t attribute_manager = 0x1358;
     constexpr std::uintptr_t item = 0x50;
     constexpr std::uintptr_t item_definition_index = 0x10C2;
+    constexpr std::uintptr_t item_id_high = 0x10D8;
     constexpr std::uintptr_t fallback_paint_kit = 0x2740;
     constexpr std::uintptr_t fallback_seed = 0x2744;
     constexpr std::uintptr_t fallback_wear = 0x2748;

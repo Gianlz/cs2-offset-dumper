@@ -17,6 +17,8 @@ pub mod direct {
     pub const SDL_WINDOW: u64 = 0x7F3CADECB7A0;
     pub const PLANTED_C4: u64 = 0x7F3B35723147;
     pub const GLOBAL_VARS: u64 = 0x7F3B356D4358;
+    pub const NETWORK_GAME_CLIENT: u64 = 0x0;
+    pub const DELTA_TICK: u64 = 0x178;
 }
 
 pub mod controller {
@@ -55,6 +57,10 @@ pub mod pawn {
     pub const OBSERVER_SERVICES: u64 = 0x13D0;
 }
 
+pub mod weapon_services {
+    pub const WEAPONS: u64 = 0x40;
+}
+
 pub mod game_scene_node {
     pub const DORMANT: u64 = 0x10B;
     pub const ORIGIN: u64 = 0xD0;
@@ -65,6 +71,7 @@ pub mod weapon {
     pub const ATTRIBUTE_MANAGER: u64 = 0x1358;
     pub const ITEM: u64 = 0x50;
     pub const ITEM_DEFINITION_INDEX: u64 = 0x10C2;
+    pub const ITEM_ID_HIGH: u64 = 0x10D8;
     pub const FALLBACK_PAINT_KIT: u64 = 0x2740;
     pub const FALLBACK_SEED: u64 = 0x2744;
     pub const FALLBACK_WEAR: u64 = 0x2748;
